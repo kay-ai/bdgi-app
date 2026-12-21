@@ -74,6 +74,67 @@ export const programmes: {
   fundraisingTargetMinor?: number;
   fundraisingCurrency?: string;
 }[] = [
+  // The programmes and initiatives in the client's brief (December 2026), listed first.
+  {
+    slug: "national-schools-debate-championship",
+    kind: "debate",
+    nameEn: "National Schools' Debate Championship",
+    summaryEn:
+      "We use debate to build confident thinkers, effective communicators and future leaders: structured training and competition for secondary school students.",
+    isEnrolling: false,
+    minAge: 10,
+    maxAge: 18,
+    defaultSessions: 0,
+    sort: 1,
+  },
+  {
+    slug: "media-and-information-literacy-fellowship",
+    kind: "advocacy",
+    nameEn: "Media and Information Literacy Fellowship",
+    summaryEn:
+      "Equipping young advocates to navigate information and strengthen public discourse: spotting and verifying misinformation, and promoting informed, peaceful dialogue.",
+    isEnrolling: false,
+    minAge: 0,
+    maxAge: 99,
+    defaultSessions: 0,
+    sort: 2,
+  },
+  {
+    slug: "oyo-policy-and-advocacy-lab",
+    kind: "advocacy",
+    nameEn: "Oyo Policy and Advocacy Lab",
+    summaryEn:
+      "Moving young people from political awareness to meaningful participation, with the civic knowledge, policy literacy and advocacy skills to engage decision-makers.",
+    isEnrolling: false,
+    minAge: 0,
+    maxAge: 99,
+    defaultSessions: 0,
+    sort: 4,
+  },
+  {
+    slug: "climate-education",
+    kind: "other",
+    nameEn: "Climate Education",
+    summaryEn:
+      "Climate learning built into debate and civic engagement, so young people can understand, discuss and act on climate issues.",
+    isEnrolling: false,
+    minAge: 0,
+    maxAge: 99,
+    defaultSessions: 0,
+    sort: 5,
+  },
+  {
+    slug: "debate-coach",
+    kind: "debate",
+    nameEn: "Debate Coach",
+    summaryEn:
+      "An AI-powered learning platform for practising debate at your own pace, with personalised guidance and assigned mentors.",
+    isEnrolling: false,
+    minAge: 0,
+    maxAge: 99,
+    defaultSessions: 0,
+    sort: 6,
+  },
   {
     slug: "debate-and-public-speaking",
     kind: "debate",
@@ -84,7 +145,7 @@ export const programmes: {
     minAge: 10,
     maxAge: 18,
     defaultSessions: 8,
-    sort: 1,
+    sort: 11,
     acceptsDesignatedGifts: true,
   },
   {
@@ -97,7 +158,7 @@ export const programmes: {
     minAge: 10,
     maxAge: 18,
     defaultSessions: 1,
-    sort: 2,
+    sort: 12,
   },
   {
     slug: "ibadan-schools-debate-competition",
@@ -109,7 +170,7 @@ export const programmes: {
     minAge: 13,
     maxAge: 18,
     defaultSessions: 0,
-    sort: 3,
+    sort: 13,
   },
   {
     slug: "eko-dara",
@@ -121,7 +182,7 @@ export const programmes: {
     minAge: 6,
     maxAge: 18,
     defaultSessions: 0,
-    sort: 4,
+    sort: 14,
     acceptsDesignatedGifts: true,
     fundraisingTargetMinor: 250_000_00,
     fundraisingCurrency: "USD",
@@ -136,7 +197,7 @@ export const programmes: {
     minAge: 0,
     maxAge: 99,
     defaultSessions: 0,
-    sort: 5,
+    sort: 15,
   },
   {
     slug: "women-in-history",
@@ -147,18 +208,19 @@ export const programmes: {
     minAge: 0,
     maxAge: 99,
     defaultSessions: 0,
-    sort: 6,
+    sort: 16,
   },
   {
     slug: "edutracka",
     kind: "other",
     nameEn: "EduTracka",
-    summaryEn: "Tracks Oyo State education budgets and school data across 33 local government areas.",
+    summaryEn:
+      "Making education financing data accessible and actionable: an AI-powered civic technology platform for examining public education budgets.",
     isEnrolling: false,
     minAge: 0,
     maxAge: 99,
     defaultSessions: 0,
-    sort: 7,
+    sort: 3,
   },
 ];
 
@@ -183,10 +245,10 @@ export const rubricCriteria = [
 ];
 
 export const team: { name: string; title: string; group: "leadership" | "staff" }[] = [
-  { name: "Karimot Odebode", title: "Founder and Project Lead", group: "leadership" },
-  { name: "Fatimah Adebimpe", title: "Programs Manager", group: "staff" },
+  { name: "Karimot Odebode", title: "Founder and Team Lead", group: "leadership" },
+  { name: "Morenikeji Fatimah Adebimpe", title: "Programme Manager and Administrative Officer", group: "staff" },
   { name: "Temitope Boladale", title: "Campaigns and Advocacy Manager", group: "staff" },
-  { name: "Maryam Lawal", title: "HR/Legal Manager", group: "staff" },
+  { name: "Maryam Lawal", title: "HR and Legal Officer", group: "staff" },
   { name: "Khadijah Alade", title: "Operations Manager", group: "staff" },
   { name: "Ma'arufah Abdulsalam", title: "Campaigns and Advocacy Assistant", group: "staff" },
   { name: "Anjolaoluwa Ogundepo", title: "Operations Assistant", group: "staff" },

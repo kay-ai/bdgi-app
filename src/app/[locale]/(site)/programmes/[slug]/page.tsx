@@ -6,6 +6,7 @@ import { Photo } from "@/components/site/Photo";
 import { Shape } from "@/components/site/Shape";
 import { Close } from "@/components/site/Close";
 import { programmePhoto } from "@/content/photos";
+import { programmeStory } from "@/content/programmes";
 import { fmt, money } from "@/lib/format";
 import { raisedFor } from "@/server/services/donations";
 import { getHistoricalFigure, getProgramme, listFaqs, listLessonPlans, listProgrammes } from "@/server/services/public";
@@ -38,6 +39,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ loca
   const raised = target ? await raisedFor(p.id, target.currency) : 0;
   const pct = target ? Math.min(100, Math.round((raised / target.minor) * 100)) : 0;
   const photo = programmePhoto[slug] ?? "programmeOther";
+  const story = programmeStory[slug];
   const external = slug === "edutracka" ? "https://edutracka.ai" : null;
   const cta = p.isEnrolling
     ? { label: t("join"), href: `/join/student?programme=${slug}` }
@@ -74,6 +76,24 @@ export default async function ProgrammePage({ params }: { params: Promise<{ loca
           </div>
         </div>
       </section>
+
+      {story && (
+        <section className="screen screen--mid" aria-labelledby="about-h">
+          <div className="wrap">
+            <h2 id="about-h" className="sr-only">
+              {t("aboutTitle")}
+            </h2>
+            <div className="pstory">
+              <p className="pstory__tag">{story.tagline}</p>
+              <div className="pstory__body">
+                {story.body.map((para) => (
+                  <p key={para.slice(0, 32)}>{para}</p>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {lessons.length > 0 && (
         <section className="screen" aria-labelledby="sess-h">
@@ -163,7 +183,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ loca
       </section>
 
       {external ? null : (
-        <Close title={t("closeTitle", { name: p.nameEn })} lead={p.isEnrolling ? t("closeLead") : t("closeLeadSupport")} cta={cta.label} href={cta.href} />
+        <Close title={p.isEnrolling ? t("closeTitle", { name: p.nameEn }) : t("closeTitleSupport", { name: p.nameEn })} lead={p.isEnrolling ? t("closeLead") : t("closeLeadSupport")} cta={cta.label} href={cta.href} />
       )}
     </>
   );

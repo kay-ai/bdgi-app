@@ -2,8 +2,8 @@
   "meta": {
     "siteName": "Black Girl's Dream Initiative",
     "titleTemplate": "{page} | Black Girl's Dream Initiative",
-    "homeTitle": "Quality education for girls in Oyo and Osun | Black Girl's Dream Initiative",
-    "homeDescription": "Black Girl's Dream Initiative is promoting quality education and creating a gender-balanced society: free public speaking, debate and STEM programmes for secondary school students in Oyo and Osun."
+    "homeTitle": "Transforming communities through education and empowerment | Black Girl's Dream Initiative",
+    "homeDescription": "Black Girl's Dream Initiative is a youth-led social impact organisation in Nigeria, promoting quality education and creating a gender-balanced society through advocacy, research, technology and sports."
   },
   "common": {
     "skip": "Skip to content",
@@ -66,7 +66,7 @@
     }
   },
   "footer": {
-    "mission": "A youth-led not-for-profit in Ibadan training girls to speak, argue and lead, and working for every child's right to learn.",
+    "mission": "A youth-led social impact organisation working for equitable education, gender equality and civic leadership.",
     "organisation": "Organisation",
     "getInvolved": "Get involved",
     "stayInTouch": "Stay in touch",
@@ -86,7 +86,7 @@
     "reportConcern": "Report a concern",
     "edutracka": "EduTracka by BGDI",
     "rights": "© {year} Black Girl's Dream Initiative",
-    "credits": "Photographs: Black Girl's Dream Initiative, used with permission."
+    "credits": "Photographs: Black Girl's Dream Initiative and FotoNugget, used with permission."
   },
   "home": {
     "hero": {
@@ -95,13 +95,47 @@
       "primary": "Join a programme",
       "secondary": "See our programmes",
       "photoAlt": "A student speaking at the lectern, seen through the outline of the girl in the Black Girl's Dream logo",
-      "next": "Next event"
+      "next": "Next event",
+      "rich": "<name>Black Girl's Dream Initiative: </name>Promoting <hl>quality education</hl> and creating a <ul>gender-balanced society</ul>",
+      "slider": {
+        "label": "Photographs from our programmes",
+        "prev": "Previous photo",
+        "next": "Next photo",
+        "pause": "Pause the slideshow",
+        "play": "Play the slideshow",
+        "goTo": "Show photo {n}",
+        "slide": "Photo {n} of {total}"
+      },
+      "slides": {
+        "s1": "Young women in BGDI T-shirts in front of the BGDI banner at the Oyo Policy and Advocacy Lab",
+        "s2": "A student speaking at the National Schools' Debate Championship",
+        "s3": "Girls laughing together at a BGDI event",
+        "s4": "Media and information literacy fellows holding signs about fake news",
+        "s5": "Young women taking a selfie at the Oyo Policy and Advocacy Lab",
+        "s6": "A student speaking into a microphone",
+        "s7": "Community leaders cheering at the debate championship"
+      },
+      "coach": "Practise with our speech coach",
+      "intro": "We are a youth-led organisation giving girls and young people across Nigeria the skills, confidence and voice to shape their future.",
+      "five": {
+        "title": "Learn, lead and shape the future",
+        "lead": "We work at the intersection of education, gender equality and civic leadership, creating opportunities for girls and young people to learn, lead and take part in the decisions that affect their lives.",
+        "programmes": "Our programmes",
+        "impact": "Our impact",
+        "about": "About us"
+      },
+      "six": {
+        "tagline": "Learn. Lead. Shape the future.",
+        "alt1": "Girls smiling together in front of the BGDI logo",
+        "alt2": "A student speaking at the National Schools' Debate Championship",
+        "alt3": "Media and information literacy fellows holding signs about fake news"
+      }
     },
     "programmes": {
-      "title": "Four programmes",
-      "lead": "Each one is free for students and their schools.",
+      "title": "Our programmes",
+      "lead": "Education, gender equality and civic leadership, through advocacy, research, technology and sports.",
       "forWho": "For ages {min} to {max}",
-      "forEveryone": "For communities and policymakers",
+      "forEveryone": "For young people and communities",
       "link": "See all programmes"
     },
     "impact": {
@@ -112,7 +146,12 @@
       "source": "Source: {note}.",
       "link": "See the impact report",
       "photoAlt": "A debate training session in a secondary school classroom",
-      "wallAlt": "A student at the Ibadan Schools Debate Competition"
+      "wallAlt": "A student at the Ibadan Schools Debate Competition",
+      "tiles": {
+        "schools": "Secondary schools",
+        "volunteers": "Volunteer coaches",
+        "girls": "Girls at the Inspire Her Future STEM hackathon"
+      }
     },
     "reach": {
       "title": "Schools in Oyo and Osun",
@@ -163,12 +202,42 @@
     "competition": {
       "link": "See the competition",
       "photoAlt": "The hall at the Ibadan Schools Debate Competition, full of students"
+    },
+    "founder": {
+      "title": "A message from our founder",
+      "quote": "Change begins with a dream, and the dream of this black girl is a society where every child is learning, and women and girls thrive!",
+      "name": "Karimot Odebode",
+      "role": "Founder and Team Lead",
+      "photoAlt": "Karimot Odebode, founder of Black Girl's Dream Initiative",
+      "link": "Meet the team"
+    },
+    "involved": {
+      "title": "Be part of the dream"
+    },
+    "partners": {
+      "title": "Our partners",
+      "lead": "The organisations who make this work possible.",
+      "link": "Partner with us"
+    },
+    "products": {
+      "title": "Our products",
+      "lead": "Technology we build so more young people can learn, and more citizens can hold education spending to account.",
+      "edutracka": {
+        "tagline": "Making education financing data accessible and actionable.",
+        "body": "An AI-powered civic technology platform that turns complex education budgets into clear insights, so citizens, advocates and decision-makers can see how funds are allocated, released and spent, and push for fairer financing, especially for girls.",
+        "link": "Visit EduTracka"
+      },
+      "coach": {
+        "tagline": "AI-powered debate training, at your own pace.",
+        "body": "An AI-powered learning platform that makes debate training accessible and engaging. Learners practise, sharpen their argumentation and critical thinking, and get personalised AI guidance with support from assigned mentors.",
+        "link": "Start practising"
+      }
     }
   },
   "programmes": {
-    "title": "Our programmes",
-    "lead": "Four programmes for students, and the advocacy and research work behind them.",
-    "otherTitle": "Other work",
+    "title": "Programmes and initiatives",
+    "lead": "How we work for education, gender equality and civic leadership: debate, media literacy, policy and advocacy, climate education and civic technology.",
+    "otherTitle": "More of our work",
     "join": "Join this programme",
     "support": "Support this work",
     "visit": "Visit EduTracka",
@@ -186,7 +255,9 @@
     "schools": "Schools",
     "closeLeadSupport": "Gifts pay for materials, coach travel and certificates. Every programme is free for students and schools.",
     "raisedTitle": "Raised so far",
-    "raised": "{raised} of {target}"
+    "raised": "{raised} of {target}",
+    "aboutTitle": "About this programme",
+    "closeTitleSupport": "Support {name}"
   },
   "impact": {
     "title": "BGDI's impact in figures",
@@ -335,26 +406,25 @@
     "faqLink": "All questions and answers"
   },
   "about": {
-    "title": "About Black Girl's Dream Initiative",
-    "lead": "A youth-led not-for-profit in Ibadan, founded by Karimot Odebode, working for quality education and for girls' place in leadership.",
+    "title": "About us",
+    "lead": "A youth-led social impact organisation, established in 2019, working at the intersection of education, gender equality and civic leadership.",
     "missionTitle": "Mission",
-    "mission": "To build an equitable society by empowering women and girls to be leaders and decision-makers, and reorienting boys and men.",
+    "mission": "To advance education, gender equality and civic leadership by equipping girls and young people with the knowledge, skills and opportunities to challenge inequalities, participate in decision-making and drive social change.",
     "visionTitle": "Vision",
-    "vision": "To be a foremost organisation that transforms education and bridges the gender gap.",
+    "vision": "A just and equitable society where every girl and young person has the opportunity, voice and agency to shape their future.",
     "teamTitle": "The people who run BGDI",
     "teamLink": "Meet the team",
     "photoAlt": "The BGDI team",
-    "eyebrow": "Youth-led. Girl-centred. Evidence-driven.",
     "cta": "Ways to get involved",
     "founderAlt": "Karimot Odebode, founder of BGDI",
-    "storyTitle": "Our story",
-    "story1": "Karimot Odebode founded Black Girl's Dream Initiative in Ibadan in 2021, starting with debate and public speaking sessions for girls in public secondary schools.",
-    "story2": "BGDI is youth-led: most of the people who run it, and every coach, are young volunteers. Its programmes now cover debate, STEM, getting out-of-school children back into class, and tracking how education money is spent.",
+    "storyTitle": "Who we are",
+    "story1": "Black Girl's Dream Initiative (BGDI) is a youth-led social impact organisation established in 2019. We work at the intersection of education, gender equality and civic leadership, creating opportunities for girls and young people to learn, lead, participate and shape the decisions that affect their lives.",
+    "story2": "Through advocacy, research, technology and sports (ARTS), we engage teenagers, young people, women, adults and educational institutions to build knowledge, strengthen capacities and challenge the inequalities that hold communities back. Our work goes beyond raising awareness: we equip people with the tools to question existing structures, participate in decision-making and contribute to solutions that affect their lives.",
     "valuesTitle": "Our values",
     "values": {
       "best": {
         "t": "Best result",
-        "d": "We aim for the best outcome for every student, not the easiest one."
+        "d": "We pursue meaningful outcomes and lasting change."
       },
       "accountability": {
         "t": "Accountability",
@@ -362,23 +432,76 @@
       },
       "leadership": {
         "t": "Leadership",
-        "d": "Every girl can lead. We give her the room and the practice."
+        "d": "We take initiative, share responsibility and lead with purpose."
       },
       "collaboration": {
         "t": "Collaboration",
-        "d": "We work with schools, families, government and partners."
+        "d": "We believe collective action creates greater impact."
       },
       "kindness": {
         "t": "Kindness",
-        "d": "We treat every child, volunteer and family with care."
+        "d": "We lead with empathy, respect and consideration."
       }
     },
-    "howTitle": "How we work",
-    "howLead": "Art, advocacy, research, technology and sport, used as tools for development. Our figures so far:",
     "closeTitle": "Help the next girl find her voice",
     "closeLead": "Join as a student, coach as a volunteer, bring BGDI to your school, or fund the work.",
     "teamLead": "{count} people in Ibadan run BGDI, alongside the volunteer coaches who lead every session.",
-    "teamPhotoAlt": "BGDI team members in yellow shirts"
+    "teamPhotoAlt": "BGDI team members in yellow shirts",
+    "story3": "Since our establishment, we have reached over 20,000 people through our programmes and initiatives. We remain committed to building a society where education is equitable, gender does not determine opportunity and everyone has the power to shape a better future.",
+    "focusTitle": "Our focus",
+    "focusLead": "Four tools for change, ARTS for short.",
+    "focus": {
+      "a": "Advocacy",
+      "r": "Research",
+      "t": "Technology",
+      "s": "Sports"
+    },
+    "themesTitle": "What we work on",
+    "themes": {
+      "education": "Education",
+      "gender": "Gender equality",
+      "civic": "Civic leadership"
+    },
+    "sdgTitle": "Our development priorities",
+    "sdgLead": "Our programmes serve six of the UN Sustainable Development Goals.",
+    "sdgs": {
+      "g4": {
+        "n": "Goal 4",
+        "t": "Quality education",
+        "d": "Our programmes strengthen access to quality learning, critical thinking, media and information literacy, civic awareness and climate education, supporting skills development and lifelong learning among young people and communities."
+      },
+      "g5": {
+        "n": "Goal 5",
+        "t": "Gender equality",
+        "d": "Through intentional inclusion and balanced participation across programmes, we advance gender equality, promote leadership opportunities for women and girls, and challenge barriers to participation in public life."
+      },
+      "g10": {
+        "n": "Goal 10",
+        "t": "Reduced inequalities",
+        "d": "We address inequalities in access to education, information and civic participation by prioritising inclusion, data-informed interventions and outreach to underserved groups."
+      },
+      "g13": {
+        "n": "Goal 13",
+        "t": "Climate action",
+        "d": "Climate education initiatives build awareness, knowledge and capacity for climate action, resilience and sustainable practices, particularly among young people."
+      },
+      "g16": {
+        "n": "Goal 16",
+        "t": "Peace, justice and strong institutions",
+        "d": "By strengthening media literacy, civic engagement, policy dialogue and public participation, we contribute to inclusive decision-making, access to information and peaceful public discourse."
+      },
+      "g17": {
+        "n": "Goal 17",
+        "t": "Partnerships for the goals",
+        "d": "Through partnerships, policy engagement and international campaigns, we support multi-stakeholder collaboration, knowledge exchange and alignment between local action and global development efforts."
+      }
+    },
+    "storyPhotoAlt": "Girls smiling together at a BGDI event",
+    "facts": {
+      "foundedLabel": "Founded",
+      "peopleLabel": "People reached",
+      "schoolsLabel": "Schools reached"
+    }
   },
   "team": {
     "title": "Our people",
@@ -2100,5 +2223,28 @@
       "error": "Your message didn't send. Please try again."
     },
     "emptyStaff": "No messages yet."
+  },
+  "outcomes": {
+    "title": "Our progress and outcomes",
+    "people": {
+      "n": "20000",
+      "label": "People reached",
+      "line": "Across all programmes"
+    },
+    "students": {
+      "n": "1742",
+      "label": "Students trained",
+      "line": "In debate and public speaking"
+    },
+    "schools": {
+      "n": "88",
+      "label": "Schools reached",
+      "line": "Through education initiatives"
+    },
+    "zones": {
+      "n": "6",
+      "label": "Geopolitical zones",
+      "line": "Across Nigeria"
+    }
   }
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Photo } from "@/components/site/Photo";
 import { Close } from "@/components/site/Close";
@@ -13,7 +14,16 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title"), description: t("lead") };
 }
 
-const MAIN = ["debate-and-public-speaking", "inspire-her-future", "ibadan-schools-debate-competition", "eko-dara"];
+// The programmes and initiatives in the client's brief (December 2026), as colour cards.
+const MAIN = [
+  "national-schools-debate-championship",
+  "media-and-information-literacy-fellowship",
+  "edutracka",
+  "oyo-policy-and-advocacy-lab",
+  "climate-education",
+  "debate-coach",
+];
+const TONES = ["gold", "coral", "sky", "green"] as const;
 
 export default async function ProgrammesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -21,8 +31,9 @@ export default async function ProgrammesPage({ params }: { params: Promise<{ loc
   const t = await getTranslations("programmes");
   const tc = await getTranslations("common");
   const all = await listProgrammes();
-  const main = all.filter((p) => MAIN.includes(p.slug));
+  const main = MAIN.map((slug) => all.find((p) => p.slug === slug)).filter((p): p is NonNullable<typeof p> => !!p);
   const other = all.filter((p) => !MAIN.includes(p.slug));
+  const enrolling = all.find((p) => p.isEnrolling);
 
   return (
     <>
@@ -34,19 +45,18 @@ export default async function ProgrammesPage({ params }: { params: Promise<{ loc
             </h1>
             <p className="t-lead">{t("lead")}</p>
           </div>
-          <ul className="grid gap-x-6 gap-y-12 md:grid-cols-2" role="list">
-            {main.map((p) => (
+          <ul className="pcards pcards--3" role="list">
+            {main.map((p, i) => (
               <li key={p.id}>
-                <Link href={`/programmes/${p.slug}`} className="group grid gap-4">
-                  <div className="frame aspect-[3/2]">
-                    <Photo slot={programmePhoto[p.slug] ?? "programmeOther"} alt={p.nameEn} />
-                  </div>
-                  <div className="grid gap-1">
-                    <h2 className="t-h3">
-                      <span className="uline group-hover:[background-size:100%_1px]">{p.nameEn}</span>
-                    </h2>
-                    <p className="max-w-[56ch] text-muted">{p.summaryEn}</p>
-                  </div>
+                <Link href={`/programmes/${p.slug}`} className={`pcard pcard--${TONES[i % 4]}`}>
+                  <span className="pcard__photo">
+                    <Photo slot={programmePhoto[p.slug] ?? "programmeOther"} alt="" sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 30vw" />
+                  </span>
+                  <h2 className="pcard__name">{p.nameEn}</h2>
+                  <span className="pcard__who">{p.summaryEn}</span>
+                  <span className="pcard__go" aria-hidden="true">
+                    <ArrowUpRight size={22} strokeWidth={2.5} />
+                  </span>
                 </Link>
               </li>
             ))}
@@ -54,7 +64,8 @@ export default async function ProgrammesPage({ params }: { params: Promise<{ loc
         </div>
       </section>
 
-      <section className="screen screen--surface" aria-labelledby="other-h">
+      {other.length > 0 && (
+      <section className="screen" aria-labelledby="other-h">
         <div className="wrap">
           <div className="section-head">
             <h2 id="other-h" className="t-h2">
@@ -75,8 +86,9 @@ export default async function ProgrammesPage({ params }: { params: Promise<{ loc
           </ul>
         </div>
       </section>
+      )}
 
-      <Close title={t("closeTitle", { name: main[0]?.nameEn ?? "" })} lead={t("closeLead")} cta={tc("joinProgramme")} href="/join/student" />
+      <Close title={t("closeTitle", { name: enrolling?.nameEn ?? "" })} lead={t("closeLead")} cta={tc("joinProgramme")} href="/join/student" />
     </>
   );
 }

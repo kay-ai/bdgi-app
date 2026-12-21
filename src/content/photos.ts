@@ -69,11 +69,34 @@ export const photos = {
   audience: p("2022-03-026D63AF-0777-42BF-8A7C-1B53F39EA038-scaled-e1652908368673-2048x1218.jpeg", 2048, 1218),
   speakers: p("2022-03-145292FF-052E-48E0-82CB-53EA7AC8F770-2048x1365.jpeg", 2048, 1365),
   hallWide: p("2022-03-82080D6F-E72A-4C22-93F1-48EDB5D4EFFF-2048x1365.jpeg", 2048, 1365),
+  // From the client's brief folders on Google Drive (December 2026): PICTURES, NSDC, MILNYA, OYOPAL.
+  // Some carry a "©FotoNugget / Black Girl's Dream Initiative" credit; resized to 2048 px, metadata stripped.
+  girlsLaughing: p("brief/girls-laughing.jpg", 2048, 1365, "50% 35%"),
+  girlsSmiling: p("brief/girls-smiling.jpg", 2048, 1365, "50% 40%"),
+  studentMic: p("brief/student-mic.jpg", 2048, 1448, "45% 30%"),
+  competitionSpeaker: p("brief/competition-speaker.jpg", 2048, 1367, "40% 35%"),
+  nsdcSpeaker: p("brief/nsdc-speaker.jpg", 2048, 1365, "50% 35%"),
+  nsdcLeaders: p("brief/nsdc-leaders.jpg", 2048, 1367, "50% 40%"),
+  nsdcClassroom: p("brief/nsdc-classroom.jpg", 2048, 1536, "50% 50%"),
+  nsdcWriting: p("brief/nsdc-writing.jpg", 1040, 780, "50% 50%"),
+  milnyaSigns: p("brief/milnya-signs.jpg", 2048, 1365, "50% 45%"),
+  milnyaFellows: p("brief/milnya-fellows.jpg", 2048, 1365, "50% 40%"),
+  milnyaCommunity: p("brief/milnya-community.jpg", 2048, 1536, "50% 45%"),
+  oyopalSelfie: p("brief/oyopal-selfie.jpg", 2048, 1365, "50% 35%"),
+  oyopalSmiles: p("brief/oyopal-smiles.jpg", 2048, 1365, "50% 40%"),
+  oyopalGroup: p("brief/oyopal-group.jpg", 2048, 1365, "50% 45%"),
+  oyopalStage: p("brief/oyopal-stage.jpg", 2048, 1365, "50% 50%"),
 } satisfies Record<string, PhotoSlot>;
 
 export type PhotoKey = keyof typeof photos;
 
 export const programmePhoto: Record<string, PhotoKey> = {
+  "national-schools-debate-championship": "nsdcSpeaker",
+  "media-and-information-literacy-fellowship": "milnyaSigns",
+  edutracka: "audience",
+  "oyo-policy-and-advocacy-lab": "oyopalSmiles",
+  "climate-education": "milnyaCommunity",
+  "debate-coach": "nsdcClassroom",
   "debate-and-public-speaking": "programmeDebate",
   "ibadan-schools-debate-competition": "programmeCompetition",
   "inspire-her-future": "programmeIhf",

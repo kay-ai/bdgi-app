@@ -30,3 +30,17 @@ Deal: hero `split` (deal.mjs), nav `nav-mega`, footer `footer-dark` (re-dealt: `
 - Sticker shadow on standalone photographs, the wall, step cards; cards and buttons take it on hover.
 - Fields: 14px radius, gold shadow on focus; join chips are pills; the join header is the pill.
 - FAQ rows are soft pills with a gold plus disc; reach map tiles are dots.
+
+## Home, revision 6: "the simplicity and the boldness" (client brief, .taste-skill/client-brief.md)
+- Display headings in Libre Franklin 800 (`.d-h1`, `.d-h2`); the footer name too. Serif stays for leads and the quote.
+- Colour: ink as the deep ground; gold, green, coral (#f2694b) and sky (#5ab4e5) as solid blocks (the client likes colour).
+- Sections: hero-bold (ink panel, the name in gold caps, the girl on a gold disc) · programmes (centred
+  statement, three colour pills, accordion beside a circle photo) · impact (gold band, number tiles and
+  student faces) · competition (green 50/50 band) · reach (map or circle photo) · steps (four colour blocks)
+  · founder's message (ink quote band, circle portrait) · volunteers (sky 50/50 band) · stories · close.
+- Removed home-only rules with no markup left: hero-dream, wall, bleed, step cards, photo pair, peek list.
+
+## Home, revision 7: bold, simple, playful, interactive (replaces revision 6)
+- White ground; gold, coral, sky, green as solid blocks; Libre Franklin 800 headlines.
+- Sections: hero-play (catchphrase with marker and squiggle, HeroSlider) · numbers (CountUp in colour circles) · programmes (four colour cards) · steps (numbered circles on a dashed line) · founder · involved (three colour tiles).
+- New: src/components/site/HeroSlider.tsx, CountUp.tsx. Deleted: ProgrammeList.tsx, journey/*.
