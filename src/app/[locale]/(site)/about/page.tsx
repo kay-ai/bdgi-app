@@ -4,8 +4,9 @@ import { Link } from "@/i18n/navigation";
 import { Shape } from "@/components/site/Shape";
 import { Close } from "@/components/site/Close";
 import { TeamRow } from "@/components/site/TeamCard";
-import { fmt } from "@/lib/format";
-import { getPublicTotals, listTeam } from "@/server/services/public";
+import { listTeam } from "@/server/services/public";
+import { Outcomes } from "@/components/site/Outcomes";
+import { Photo } from "@/components/site/Photo";
 
 export const revalidate = 300;
 
@@ -20,8 +21,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("about");
-  const ti = await getTranslations("impact");
-  const [totals, team] = await Promise.all([getPublicTotals(), listTeam()]);
+  const to = await getTranslations("outcomes");
+  const tf = await getTranslations("home.founder");
+  const team = await listTeam();
   const leaders = team.filter((m) => m.group === "leadership").slice(0, 4);
 
   return (
@@ -30,7 +32,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <div className="wrap">
           <div className="grid12 flex-1 items-center">
             <div className="col-span-6 grid gap-6 self-start lg:col-span-5">
-              <span className="t-label">{t("eyebrow")}</span>
               <h1 id="about-h" className="t-h1">
                 {t("title")}
               </h1>
@@ -40,6 +41,29 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                   {t("cta")}
                 </Link>
               </div>
+              <figure className="about-quote">
+                <blockquote>
+                  <p>{tf("quote")}</p>
+                </blockquote>
+                <figcaption>
+                  <strong>{tf("name")}</strong>
+                  <span>{tf("role")}</span>
+                </figcaption>
+              </figure>
+              <dl className="about-facts">
+                <div className="about-facts__item about-facts__item--coral">
+                  <dt>{t("facts.foundedLabel")}</dt>
+                  <dd>2019</dd>
+                </div>
+                <div className="about-facts__item about-facts__item--sky">
+                  <dt>{t("facts.peopleLabel")}</dt>
+                  <dd>20,000+</dd>
+                </div>
+                <div className="about-facts__item about-facts__item--green">
+                  <dt>{t("facts.schoolsLabel")}</dt>
+                  <dd>88</dd>
+                </div>
+              </dl>
             </div>
             <div className="col-span-6 lg:col-start-7">
               <Shape shape="arch" slot="founder" alt={t("founderAlt")} priority />
@@ -55,22 +79,95 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               <h2 id="story-h" className="t-h2">
                 {t("storyTitle")}
               </h2>
+              <div className="story-photo">
+                <Photo slot="girlsSmiling" alt={t("storyPhotoAlt")} sizes="(max-width: 1023px) 90vw, 40vw" />
+              </div>
             </div>
             <div className="col-span-6 grid gap-6 lg:col-start-7">
               <p className="t-lead">{t("story1")}</p>
               <p>{t("story2")}</p>
-              <dl className="mt-6 grid gap-8 border-t border-line pt-8 sm:grid-cols-2">
-                <div className="grid gap-2">
-                  <dt className="t-label">{t("missionTitle")}</dt>
-                  <dd>{t("mission")}</dd>
-                </div>
-                <div className="grid gap-2">
-                  <dt className="t-label">{t("visionTitle")}</dt>
-                  <dd>{t("vision")}</dd>
-                </div>
-              </dl>
+              <p>{t("story3")}</p>
             </div>
           </div>
+          <dl className="vm">
+            <div className="vm__card vm__card--gold">
+              <dt>{t("visionTitle")}</dt>
+              <dd>{t("vision")}</dd>
+            </div>
+            <div className="vm__card vm__card--sky">
+              <dt>{t("missionTitle")}</dt>
+              <dd>{t("mission")}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section className="screen screen--mid" aria-labelledby="focus-h">
+        <div className="wrap">
+          <div className="center-head">
+            <h2 id="focus-h" className="d-h2">
+              {t("focusTitle")}
+            </h2>
+            <p className="t-lead text-muted">{t("focusLead")}</p>
+          </div>
+          <ul className="arts" role="list">
+            {(["a", "r", "t", "s"] as const).map((k) => (
+              <li key={k} className={`arts__item arts__item--${k}`}>
+                <span className="arts__letter" aria-hidden="true">
+                  {k.toUpperCase()}
+                </span>
+                <span className="arts__word">{t(`focus.${k}`)}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="themes">
+            <h3 className="themes__h">{t("themesTitle")}</h3>
+            <ul className="pills" role="list">
+              {(["education", "gender", "civic"] as const).map((k, i) => (
+                <li key={k} className={`pill pill--${["gold", "coral", "sky"][i]}`}>
+                  {t(`themes.${k}`)}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="screen screen--mid" aria-labelledby="outcomes-h">
+        <div className="wrap">
+          <div className="center-head">
+            <h2 id="outcomes-h" className="d-h2">
+              {to("title")}
+            </h2>
+          </div>
+          <Outcomes />
+        </div>
+      </section>
+
+      <section className="screen" aria-labelledby="sdg-h">
+        <div className="wrap">
+          <div className="head-row">
+            <div>
+              <h2 id="sdg-h" className="d-h2">
+                {t("sdgTitle")}
+              </h2>
+              <p className="text-muted">{t("sdgLead")}</p>
+            </div>
+          </div>
+          <ul className="sdgs" role="list">
+            {(["g4", "g5", "g10", "g13", "g16", "g17"] as const).map((g) => (
+              <li key={g} className="sdg">
+                <span className="sdg__n" aria-hidden="true">
+                  {t(`sdgs.${g}.n`).replace("Goal ", "")}
+                </span>
+                <h3>
+                  <span className="sr-only">{t(`sdgs.${g}.n`)}: </span>
+                  {t(`sdgs.${g}.t`)}
+                </h3>
+                <p>{t(`sdgs.${g}.d`)}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -93,34 +190,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <div className="col-span-6 lg:col-start-7">
               <Shape shape="drop" slot="team" alt={t("photoAlt")} />
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="screen screen--dark" aria-labelledby="how-h">
-        <div className="wrap">
-          <div className="grid12 flex-1 items-center">
-            <div className="col-span-6 grid gap-6 self-center lg:col-span-5">
-              <h2 id="how-h" className="t-h1">
-                {t("howTitle")}
-              </h2>
-              <p className="t-lead text-inv-muted">{t("howLead")}</p>
-            </div>
-            <dl className="col-span-6 grid grid-cols-2 gap-x-8 gap-y-14 lg:col-start-7">
-              {(
-                [
-                  [fmt(totals.students), ti("studentsLabel")],
-                  [fmt(totals.schools), ti("schoolsLabel")],
-                  [fmt(totals.volunteers), ti("volunteersLabel")],
-                  [String(totals.states), ti("statesLabel")],
-                ] as const
-              ).map(([n, label]) => (
-                <div key={label} className="grid gap-2 border-t border-white/15 pt-6">
-                  <dt className="font-display text-[clamp(44px,3vw+24px,72px)] leading-none tabular">{n}</dt>
-                  <dd className="text-inv-muted">{label}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </div>
       </section>

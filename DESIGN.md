@@ -278,6 +278,8 @@ Every screen is designed in five states: loading (static tinted blocks in the fi
 
 ### 9.1 The journey (website)
 
+*Removed 20 Dec 2026 at the user's request (see D-011). Kept here for the record.*
+
 A gold paper plane takes off across the hero when a page loads and flies down the page as the visitor scrolls. On the line between each pair of sections floats an object from a school day: a microphone, a stack of books, a globe, a pencil, a trophy, a light bulb. The plane circles each one, passing behind it and in front of it; the object spins and throws off a few gold sparks. The journey ends at a graduation cap, in the open half of the closing section where there is one.
 
 - **One canvas.** Fixed over the page, see-through, under the header, and it never takes a click or a tap. World space is the page itself (one unit is one CSS pixel), so objects stay pinned to their sections.

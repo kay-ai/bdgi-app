@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -30,8 +31,16 @@ export function Header({ programmes }: { programmes: NavProgramme[] }) {
   const pathname = usePathname();
   const [sheet, setSheet] = useState(false);
   const [open, setOpen] = useState<Panel["key"] | null>(null);
+  // True at the very top of the page: a hero that carries the nav (option 6) shows it see-through until you scroll.
+  const [atTop, setAtTop] = useState(true);
   const timer = useRef<number | undefined>(undefined);
 
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY < 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   useEffect(() => {
     setSheet(false);
     setOpen(null);
@@ -107,10 +116,12 @@ export function Header({ programmes }: { programmes: NavProgramme[] }) {
   const active = panels.find((p) => p.key === open);
 
   return (
-    <header className="site-header" onMouseLeave={() => intent(null, 120)}>
+    <header className="site-header" data-top={atTop && !open && !sheet ? "" : undefined} onMouseLeave={() => intent(null, 120)}>
       <div className="wrap site-header__bar">
         <Link href="/" className="logo">
           <Logo label={t("meta.siteName")} />
+          {/* The light logo (white words, gold kept) shows only while a dark hero carries the nav. */}
+          <Image src="/img/bgdi-logo-light.png" alt="" width={74} height={56} className="logo__light" aria-hidden="true" />
         </Link>
         <nav className="site-header__nav" aria-label="Main">
           {panels.slice(0, 2).map((p) => (
@@ -125,14 +136,11 @@ export function Header({ programmes }: { programmes: NavProgramme[] }) {
         </nav>
         <div className="site-header__end" onMouseEnter={() => intent(null, 150)}>
           <LanguageSwitch className="hide-md" />
-          <Link href="/sign-in" className="uline hide-md" aria-current={current("/sign-in")}>
+          <Link href="/sign-in" className="btn btn--plain hide-md" aria-current={current("/sign-in")}>
             {t("common.signIn")}
           </Link>
-          <Link href="/donate" className="uline hide-md">
+          <Link href="/donate" className="nav-donate hide-md">
             {t("common.donate")}
-          </Link>
-          <Link href="/join" className="btn btn--plain hide-md">
-            {t("common.joinProgramme")}
           </Link>
           <button
             type="button"
@@ -200,9 +208,6 @@ export function Header({ programmes }: { programmes: NavProgramme[] }) {
             </Link>
           </nav>
           <div className="mt-8 grid gap-6">
-            <Link href="/join" className="btn btn--lg btn--block">
-              {t("common.joinProgramme")}
-            </Link>
             <Link href="/sign-in" className="btn btn--lg btn--block btn--plain">
               {t("common.signIn")}
             </Link>

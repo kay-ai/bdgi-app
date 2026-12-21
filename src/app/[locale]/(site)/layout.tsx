@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { Journey } from "@/components/site/journey/Journey";
+import { DesignPanel } from "@/components/site/DesignPanel";
 import { getSettings, listProgrammes } from "@/server/services/public";
 
 // Footer and contact details come from settings; refresh them every five minutes.
@@ -23,9 +23,12 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       <a href="#main" className="skip-link">
         {t("skip")}
       </a>
-      <Journey />
       <Header programmes={programmes} />
-      <main id="main">{children}</main>
+      <main id="main" className="site-main">{children}</main>
+      {/* Temporary: the client's design settings panel (see DesignPanel.tsx). */}
+      <Suspense fallback={null}>
+        <DesignPanel />
+      </Suspense>
       <Footer phone={String(st.org_phone ?? "")} email={String(st.org_email ?? "")} city={String(st.org_city ?? "")} />
     </div>
   );

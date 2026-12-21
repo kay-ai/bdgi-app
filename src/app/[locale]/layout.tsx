@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { serif, text } from "../fonts";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -36,7 +35,12 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   return (
-    <html lang={locale} className={`${serif.variable} ${text.variable}`}>
+    <html lang={locale}>
+      <head>
+        {/* The two fonts every page uses, from public/fonts (self-hosted, no Google request). */}
+        <link rel="preload" href="/fonts/nunito-latin-200-1000.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/nunito-sans-latin-200-1000.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
